@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.mmf</groupId>
-    <artifactId>mmf-application</artifactId>
+    <artifactId>application</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
@@ -57,9 +57,11 @@
         <!-- 安全加密 -->
         <bcrypt.version>0.10.2</bcrypt.version>
         <jwt.version>0.12.3</jwt.version>
+        <spring-security-oauth2.version>1.2.4</spring-security-oauth2.version>
 
         <!-- 代码生成 -->
         <velocity.version>2.3</velocity.version>
+        <dubbo.version>3.2.14</dubbo.version>
 
         <!-- 测试 -->
         <mockito.version>5.7.0</mockito.version>
@@ -76,7 +78,7 @@
 
     <modules>
         <module>common</module>
-        <module>starters</module>
+        <module>framework</module>
         <module>gateway</module>
         <module>auth</module>
         <module>user</module>
@@ -200,7 +202,7 @@
             <dependency>
                 <groupId>org.springframework.security</groupId>
                 <artifactId>spring-security-oauth2-authorization-server</artifactId>
-                <version>1.2.4</version>
+                <version>${spring-security-oauth2.version}</version>
             </dependency>
 
             <!-- 报表生成 -->
@@ -214,12 +216,12 @@
             <dependency>
                 <groupId>org.apache.dubbo</groupId>
                 <artifactId>dubbo-spring-boot-starter</artifactId>
-                <version>3.2.14</version>
+                <version>${dubbo.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.dubbo</groupId>
                 <artifactId>dubbo-registry-nacos</artifactId>
-                <version>3.2.14</version>
+                <version>${dubbo.version}</version>
             </dependency>
 
             <!-- 分布式任务调度 -->
@@ -256,6 +258,11 @@
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
             </dependency>
 
             <!-- JSON处理 -->
@@ -436,6 +443,12 @@
             <id>test</id>
             <properties>
                 <spring.profiles.active>test</spring.profiles.active>
+            </properties>
+        </profile>
+        <profile>
+            <id>gray</id>
+            <properties>
+                <spring.profiles.active>gray</spring.profiles.active>
             </properties>
         </profile>
         <profile>
